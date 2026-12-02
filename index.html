@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épidémie à Bréval</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <span class="tag">Signalement urgent · cellule régionale de santé publique</span>
+  <h1>Épidémie à Bréval-les-Sources</h1>
+  <p>Juillet. En six jours, 31 habitants d'un village de 420 âmes tombent malades : fièvre, crampes, diarrhées. Deux sont hospitalisés. Le maire accuse le buffet de la fête du village. Vous êtes l'épidémiologiste envoyé·e sur place : parcourez le village, interrogez les habitants, rassemblez les pièces, puis rendez vos conclusions.</p>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap hero">
+  <div class="map">
+   <div class="mscroll"><svg id="map" viewBox="0 0 800 520" aria-label="Carte interactive du village de Bréval : cliquez sur les lieux et les maisons"></svg></div>
+   <div class="maptools">
+    <button id="toggleNet" class="btn" aria-pressed="false">Afficher le réseau d'eau</button>
+    <span class="legend">
+     <span class="key"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="7" fill="var(--blue)"/></svg> Lieu à visiter</span>
+     <span class="key"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="7" fill="var(--ok)"/></svg> Lieu visité</span>
+     <span class="key"><span class="dot"></span> Domicile d'un malade</span>
+     <span><span class="sw" style="color:var(--blue)"></span>Conduites de R2</span>
+     <span><span class="sw" style="color:var(--soft)"></span>Conduites de R1</span>
+    </span>
+   </div>
+  </div>
+  <div class="panel" id="panel" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap layout">
+  <div>
+   <h2>Dossier : pièces découvertes</h2>
+   <div class="tabs" role="tablist" id="tabs"></div>
+   <div class="cards" id="cards"></div>
+  </div>
+  <aside class="note" aria-live="polite">
+   <h3>Carnet d'indices</h3>
+   <small id="count">0 indice noté</small>
+   <div class="meter"><i id="meter" style="width:0"></i></div>
+   <ul id="notes"><li class="mute">Aucun indice pour l'instant. Explorez la carte.</li></ul>
+   <button id="reset" style="margin-top:12px;width:100%">Recommencer l'enquête</button>
+  </aside>
+ </div>
+</section>
+
+<section class="band" style="background:var(--paper)">
+ <div class="wrap">
+  <h2>Déductions</h2>
+  <p class="mute">Répondez dans l'ordre. Vous avez droit à <b>trois erreurs</b> sur l'ensemble des déductions. À la troisième, le dossier vous est retiré.</p>
+  <div class="lives" id="lives"></div>
+  <div id="questions"></div>
+  <div id="fail"></div>
+  <div id="report"></div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Village, personnes et données sont fictifs, construits pour l'exercice. Les caractéristiques biologiques de <i>Campylobacter</i> et les normes de potabilité citées sont réelles et simplifiées.</div></footer>
+
+<div id="dlg" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgName">
+ <div class="stage"><svg id="scene" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="place" id="dlgPlace"></div><button class="x" id="dlgClose" aria-label="Quitter la scène">×</button></div>
+ <div class="box"><div class="nm" id="dlgName"></div><p id="dlgText" aria-live="polite"></p><div id="dlgCh"></div></div>
+</div>
+<script src="js/outils.js"></script>
+<script src="js/scenario/pieces.js"></script>
+<script src="js/scenario/deductions.js"></script>
+<script src="js/scenario/lieux.js"></script>
+<script src="js/scenario/personnages.js"></script>
+<script src="js/scenario/dialogues.js"></script>
+<script src="js/etat.js"></script>
+<script src="js/dessins.js"></script>
+<script src="js/carte.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/dialogue.js"></script>
+<script src="js/interface.js"></script>
+<script src="js/easter.js"></script>
+<script src="js/jeu.js"></script>
+</body>
+</html>
